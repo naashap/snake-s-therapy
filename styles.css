@@ -1,16 +1,11 @@
-/* --- בסיס עיצוב --- */
+/* --- בסיס עיצוב + כיול --- */
 :root{
   --sand:#f7e3b5;
   --sand-2:#f3d89a;
   --green:#19a463;
-  --green-600:#138a53;
   --yellow:#f7c948;
   --red:#e23e57;
   --gray:#9aa0a6;
-  --board:#f9e7c0;
-  --rock:#cdb79e;
-  --grass:#7bb661;
-  --shell:#f2c6b4;
   --ink:#2e2e2e;
   --white:#ffffff;
   --shadow: 0 6px 20px rgba(0,0,0,.15);
@@ -32,6 +27,12 @@ body{
 .brand{display:flex;align-items:center;gap:10px}
 .brand h1{font-size:1.2rem;margin:0}
 .brand-emoji{font-size:1.6rem}
+.header-right{display:flex;gap:10px;align-items:center}
+
+.gear{
+  border:none;background:#fff;border-radius:999px;padding:6px 10px;cursor:pointer;
+  box-shadow:var(--shadow);font-size:1rem
+}
 
 .mic-status{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;background:#fff;box-shadow:var(--shadow)}
 .mic-icon{width:20px;height:20px}
@@ -41,13 +42,13 @@ body{
 .mic-status.gray{color:var(--gray)}
 
 .layout{display:grid;place-items:center;padding:10px}
-.game-panel{width:min(92vw, 720px)}
+.game-panel{width:min(92vw, 720px);display:grid;gap:12px}
 
-.board-wrap{position:relative;aspect-ratio:1/1;background:var(--board);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
-canvas#game{width:100%;height:auto;display:block}
+.board-wrap{position:relative;aspect-ratio:1/1;background:#f9e7c0;border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+canvas#game{width:100%;height:100%;display:block}
 
 .overlay{
-  position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.9)
+  position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.92);z-index:2
 }
 .overlay-card{background:#fff;border-radius:16px;padding:20px;max-width:520px;box-shadow:var(--shadow)}
 .overlay h2{margin-top:0}
@@ -60,7 +61,7 @@ canvas#game{width:100%;height:auto;display:block}
 .hidden{display:none}
 .tiny{opacity:.7;font-size:.85rem}
 
-.hud{display:flex;justify-content:space-between;align-items:center;margin:10px 4px}
+.hud{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 0}
 .score{font-size:1.1rem;background:#fff;border-radius:12px;padding:6px 12px;box-shadow:var(--shadow)}
 .legend{display:flex;gap:14px;align-items:center;font-size:.95rem;flex-wrap:wrap}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
@@ -70,8 +71,10 @@ canvas#game{width:100%;height:auto;display:block}
 .dot.gray{background:var(--gray)}
 
 .controls{
-  display:grid;place-items:center;gap:10px;margin:12px auto 4px;
+  display:grid;place-items:center;gap:10px;margin:6px auto 6px;
   user-select:none;-webkit-user-select:none;
+  position:relative;
+  z-index:1;
 }
 .controls .mid-row{display:flex;gap:10px}
 .arrow{
@@ -84,4 +87,29 @@ canvas#game{width:100%;height:auto;display:block}
   .arrow{width:76px;height:58px;font-size:1.6rem}
 }
 
-/* --- ציור קנבס (דינאמי בקוד) --- */
+/* --- לוח כיול --- */
+.cal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.4);display:grid;place-items:center;
+}
+.cal-card{
+  background:#fff;border-radius:16px;box-shadow:var(--shadow);width:min(92vw,820px);
+  padding:16px;max-height:92vh;overflow:auto
+}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal-head h2{margin:0}
+.close{border:none;background:transparent;font-size:1.2rem;cursor:pointer}
+
+.cal-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;
+}
+.cal-grid section{background:#fafafa;border-radius:12px;padding:12px}
+.cal-grid h3{margin:.2rem 0 .6rem 0}
+.cal-grid label{display:block;margin:.6rem 0}
+.cal-grid input[type="range"]{width:100%}
+.val{font-size:.9rem;opacity:.75;margin-inline-start:6px}
+
+.live-readout div{margin:.25rem 0}
+
+.cal-actions{display:flex;gap:10px;justify-content:flex-start;margin-top:12px}
+.primary{background:var(--green);color:#fff;border:none;border-radius:12px;padding:10px 16px;cursor:pointer}
+.secondary{background:#fff;border:1px solid #ddd;border-radius:12px;padding:10px 16px;cursor:pointer}
