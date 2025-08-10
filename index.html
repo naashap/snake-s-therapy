@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>נחש ה-ס — משחק ביו-פידבק</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-emoji">🐍</span>
+      <h1>נחש ה‑ס — משחק ביו‑פידבק</h1>
+    </div>
+    <div class="mic-status" id="micStatus" title="מצב מיקרופון">
+      <svg viewBox="0 0 24 24" class="mic-icon" aria-hidden="true">
+        <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 14 0h-2ZM11 19.95V22h2v-2.05a9.02 9.02 0 0 0 7-8.95h-2a7 7 0 0 1-14 0H2a9.02 9.02 0 0 0 9 8.95Z"></path>
+      </svg>
+      <span id="micLabel">טרם הופעל</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="game-panel">
+      <div class="board-wrap">
+        <canvas id="game" width="600" height="600" aria-label="לוח משחק"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <h2>ברוכים הבאים!</h2>
+            <p>המשחק מיועד לילדים בגילאי 4‑6 לתרגול הפקת צליל <b>/ס/</b> תקינה.</p>
+            <ol>
+              <li>לחצו <b>התחל</b> כדי לאפשר מיקרופון.</li>
+              <li>הנחש יזוז <b>רק</b> כאשר נשמעת /ס/ תקינה.</li>
+              <li>כפתורי החיצים עובדים <b>רק בזמן תנועה</b>.</li>
+            </ol>
+            <button id="startBtn" class="primary">התחל</button>
+            <p class="tiny">טיפ: מומלץ חדר שקט וללא הד או סינון רעשים אוטומטי.</p>
+            <div id="errorBox" class="error hidden" role="alert"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="score"><span>נקודות:</span> <b id="score">0</b></div>
+        <div class="legend">
+          <span class="dot green"></span> /ס/ תקינה
+          <span class="dot yellow"></span> /ס/ בין‑שינית
+          <span class="dot red"></span> רעש רקע
+          <span class="dot gray"></span> אין מיקרופון / שקט
+        </div>
+      </div>
+
+      <div class="controls" aria-label="כפתורי חיצים">
+        <button id="upBtn" class="arrow" aria-label="למעלה">▲</button>
+        <div class="mid-row">
+          <button id="leftBtn" class="arrow" aria-label="שמאלה">◀</button>
+          <button id="rightBtn" class="arrow" aria-label="ימינה">▶</button>
+        </div>
+        <button id="downBtn" class="arrow" aria-label="למטה">▼</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <details>
+      <summary>מידע למטפלים/ות (הסבר טכני)</summary>
+      <div class="tech-notes">
+        <p>האלגוריתם משתמש ב‑Web Audio API למדידת ספקטרום בזמן אמת (FFT), רגע‑אפס (ZCR) ומומנטים ספקטרליים כדי להבחין בין /ס/ תקינה לבין /ס/ בין‑שינית.</p>
+        <ul>
+          <li>/ס/ תקינה: אנרגיה חזקה ומרוכזת ב‑5–8 קה״צ, צנטרואיד גבוה, ZCR גבוה, ושיא ספקטרלי בולט.</li>
+          <li>/ס/ בין‑שינית: אנרגיה מפוזרת וחלשה יותר בטווח 2–5 קה״צ, צנטרואיד נמוך יותר, יחס אנרגיה גבוה לאמצע‑תדרים.</li>
+        </ul>
+        <p>יש "גרייס" של עד שנייה — אם יש הפסקות קצרות, הנחש ממשיך לנוע.</p>
+      </div>
+    </details>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
